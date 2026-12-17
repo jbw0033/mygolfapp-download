@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download MyGolfApp (Android &amp; iPhone Beta)</title>
+  <style>
+    :root {
+      --fairway: #1B6B46;
+      --fairway-dark: #134E33;
+      --ocean: #102A43;
+      --muted: #5C6B73;
+      --canvas: #F5F7F6;
+      --card: #FFFFFF;
+      --border: #E2E8E5;
+      --mint: #E8F5EE;
+      --sky: #EEF5FA;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--canvas);
+      color: var(--ocean);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--fairway) 0%, var(--fairway-dark) 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 28px rgba(16, 42, 67, 0.14);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 6px; }
+    .hero p { font-size: 15px; opacity: 0.92; }
+    .detected-pill {
+      display: none;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.recommended {
+      border: 2px solid var(--fairway);
+      box-shadow: 0 6px 20px rgba(27, 107, 70, 0.10);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title { font-size: 19px; font-weight: 700; }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--fairway);
+    }
+    .tag.secondary { background: var(--sky); color: var(--ocean); }
+    .subtitle { font-size: 14px; color: var(--muted); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--fairway); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ocean); border: 1.5px solid var(--border); }
+    .btn-disabled { background: #E9EFEC; color: var(--muted); cursor: default; }
+    ol.steps {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .feature-box {
+      background: var(--canvas);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .feature-box strong { display: block; color: var(--ocean); margin-bottom: 2px; }
+    .footer-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .small-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Friends &amp; Family Beta</span>
+      <h1>MyGolfApp</h1>
+      <p>Share tee times with friends, track live GPS hole maps &amp; WHS handicaps, and import TrackMan sessions with an AI golf coach.</p>
+      <div id="detected-pill" class="detected-pill"></div>
+    </section>
+
+    <div id="platform-cards" style="display:flex;flex-direction:column;gap:16px;">
+      <!-- Android Card -->
+      <section id="card-android" class="card">
+        <div class="card-header">
+          <div class="card-title">Android</div>
+          <span id="tag-android" class="tag secondary">Direct APK</span>
+        </div>
+        <p class="subtitle">Install directly on any Android 11+ phone — no Play Store required.</p>
+        <a id="android-download-btn" class="btn btn-primary" href="https://github.com/jbw0033/mygolfapp-download/releases/latest/download/mygolfapp-android.apk" download>
+          Download for Android (.apk)
+        </a>
+        <ol class="steps">
+          <li>Tap <strong>Download for Android (.apk)</strong> above.</li>
+          <li>Open the downloaded file from your notifications or Files app.</li>
+          <li>If prompted, tap <strong>Settings → Allow from this source</strong>, then tap <strong>Install</strong>.</li>
+        </ol>
+      </section>
+
+      <!-- iOS Card -->
+      <section id="card-ios" class="card">
+        <div class="card-header">
+          <div class="card-title">iPhone (iOS)</div>
+          <span id="tag-ios" class="tag secondary">Free Sideload Beta</span>
+        </div>
+        <p class="subtitle">Native iOS experience powered by Compose Multiplatform &amp; SwiftUI — no App Store required.</p>
+        <a id="ios-testflight-btn" class="btn btn-disabled">
+          iPhone Beta (.ipa) Building Soon
+        </a>
+        <ol id="ios-steps" class="steps">
+          <li>Install free <strong>AltStore</strong> or <strong>SideStore</strong> on your iPhone.</li>
+          <li>Tap <strong>Download for iPhone (.ipa)</strong> above to save the build to Files, then open it with AltStore / SideStore.</li>
+          <li>In iOS <strong>Settings → General → VPN &amp; Device Management</strong>, trust your Apple ID and launch <strong>MyGolfApp</strong>.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-title" style="font-size:16px;">What's Included</div>
+      <div class="features">
+        <div class="feature-box">
+          <strong>Shared Tee Times</strong>
+          Broadcast rounds, invite friends, and get instant phone alerts.
+        </div>
+        <div class="feature-box">
+          <strong>Live Hole Maps</strong>
+          Tap anywhere on the fairway or green for front/center/back yardages.
+        </div>
+        <div class="feature-box">
+          <strong>TrackMan + AI Coach</strong>
+          Sign in to TrackMan Portal, import shot data &amp; scorecards, ask your coach.
+        </div>
+        <div class="feature-box">
+          <strong>Cloud Sync</strong>
+          One account syncs rounds, handicap index &amp; friends across Android and iOS.
+        </div>
+      </div>
+      <div class="footer-row">
+        <button id="copy-link-btn" class="btn btn-outline" type="button">Copy Shareable Link</button>
+      </div>
+    </section>
+
+    <p class="small-note">Pre-App-Store Beta · Shared directly by your golf group</p>
+  </main>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || "";
+      var isAndroid = /android/i.test(ua);
+      var isIos = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      var cardsContainer = document.getElementById("platform-cards");
+      var androidCard = document.getElementById("card-android");
+      var iosCard = document.getElementById("card-ios");
+      var pill = document.getElementById("detected-pill");
+
+      if (isAndroid) {
+        androidCard.classList.add("recommended");
+        document.getElementById("tag-android").className = "tag";
+        document.getElementById("tag-android").textContent = "Recommended for your phone";
+        pill.textContent = "Detected Android device — ready for 1-tap APK download.";
+        pill.style.display = "block";
+      } else if (isIos) {
+        cardsContainer.insertBefore(iosCard, androidCard);
+        iosCard.classList.add("recommended");
+        document.getElementById("tag-ios").className = "tag";
+        document.getElementById("tag-ios").textContent = "Recommended for your iPhone";
+        pill.textContent = "Detected iPhone — follow the iOS beta card below.";
+        pill.style.display = "block";
+      }
+
+      // Optional dynamic release-config.json hosted alongside this page
+      fetch("./release-config.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (cfg) {
+          if (!cfg) return;
+          if (cfg.androidApkUrl) {
+            document.getElementById("android-download-btn").href = cfg.androidApkUrl;
+          }
+          var iosBtn = document.getElementById("ios-testflight-btn");
+          var iosSteps = document.getElementById("ios-steps");
+          if (cfg.iosTestFlightUrl && cfg.iosTestFlightUrl.indexOf("testflight.apple.com") !== -1) {
+            iosBtn.className = "btn btn-primary";
+            iosBtn.href = cfg.iosTestFlightUrl;
+            iosBtn.removeAttribute("download");
+            iosBtn.textContent = "Open in Apple TestFlight";
+            document.getElementById("tag-ios").textContent = "TestFlight Beta";
+            iosSteps.innerHTML =
+              "<li>Install Apple's free <strong>TestFlight</strong> app from the App Store.</li>" +
+              "<li>Tap <strong>Open in Apple TestFlight</strong> above to join the beta.</li>" +
+              "<li>Tap <strong>Install</strong> inside TestFlight to get automatic updates.</li>";
+          } else if (cfg.iosIpaUrl) {
+            iosBtn.className = "btn btn-primary";
+            iosBtn.href = cfg.iosIpaUrl;
+            iosBtn.setAttribute("download", "");
+            iosBtn.textContent = "Download for iPhone (.ipa)";
+          } else {
+            iosBtn.className = "btn btn-disabled";
+            iosBtn.removeAttribute("href");
+            iosBtn.textContent = "iPhone Beta (.ipa) Coming Soon";
+          }
+        })
+        .catch(function () {});
+
+      var copyBtn = document.getElementById("copy-link-btn");
+      copyBtn.addEventListener("click", function () {
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            copyBtn.textContent = "Link Copied!";
+            setTimeout(function () { copyBtn.textContent = "Copy Shareable Link"; }, 2200);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
